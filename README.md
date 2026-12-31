@@ -27,7 +27,7 @@ Documentation:
 
 ## Before going live
 
-Add the required Impressum and Datenschutz content. The current page intentionally contains no invented weather, restaurant, or event data.
+Add the Datenschutz content required for the chosen Cloudflare setup. The Impressum uses the confirmed details for a private, noncommercial small website; recheck the disclosure requirements if the site becomes commercial or editorial. The page intentionally contains no invented weather, restaurant, or event data.
 
 ## Fonts
 
