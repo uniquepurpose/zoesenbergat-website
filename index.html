@@ -362,6 +362,33 @@
       margin-top: 18px;
       font-size: 0.82rem;
     }
+    .datenschutz-body {
+      max-width: 720px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .datenschutz-body h3 {
+      margin: 24px 0 8px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .datenschutz-body p { margin: 0 0 12px; }
+    .datenschutz-body ul {
+      margin: 8px 0 16px;
+      padding-left: 20px;
+    }
+    .datenschutz-body li { margin-bottom: 6px; }
+    .datenschutz-body a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .datenschutz-body a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .datenschutz-body .legal-note { margin: 0 0 20px; }
 
     @media (max-width: 800px) {
       .site-header { padding: 24px; }
@@ -513,8 +540,139 @@
         <p class="legal-note">Offenlegung gemäß § 25 Abs. 5 Mediengesetz.</p>
       </div>
     </details>
-  </footer>
+    <details class="impressum datenschutz" id="datenschutz">
+      <summary>Datenschutzerklärung</summary>
+      <div class="impressum-body datenschutz-body">
+        <h3>1. Verantwortlicher</h3>
+        <p>
+          Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
+          Christoph Holas<br>
+          Weinitzen, Österreich<br>
+          E-Mail: christoph@holas.net
+        </p>
+        <p>Bei Fragen zum Datenschutz und zur Ausübung Ihrer Rechte können Sie sich an diesen Kontakt wenden.</p>
 
-  <!-- Vor einer öffentlichen Veröffentlichung noch Datenschutz ergänzen. -->
+        <h3>2. Bereitstellung der Website und Hosting</h3>
+        <p>
+          Beim Aufruf der Website verarbeitet Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA,
+          als Hosting-, CDN- und Sicherheitsdienstleister technisch notwendige Zugriffsdaten. Hierbei können
+          insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene URL, Referrer-URL, HTTP-Methode und Statuscode,
+          übertragene Datenmenge, User-Agent sowie technische Sicherheits- und Routing-Daten verarbeitet werden.
+        </p>
+        <p>
+          Die Verarbeitung dient der Auslieferung der Website, ihrer Sicherheit und Stabilität, der Abwehr von
+          Angriffen und Missbrauch, der Fehleranalyse sowie der statistischen Auswertung der Nutzung. Rechtsgrundlage
+          ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in einem sicheren, stabilen und
+          fehlerfreien Betrieb der Website.
+        </p>
+        <p>
+          Die Bereitstellung dieser Daten ist nicht gesetzlich oder vertraglich vorgeschrieben. Für den technisch
+          notwendigen Verbindungsaufbau ist sie jedoch erforderlich. Ohne diese Verarbeitung kann die Website nicht
+          aufgerufen werden.
+        </p>
+
+        <h3>3. Speicherdauer der Zugriffsdaten</h3>
+        <p>
+          Ich speichere keine eigenen Zugriffslogs und habe keine Logpush-Weiterleitung oder andere langfristige
+          Logspeicherung eingerichtet. Für Cloudflare-Kunden-Logs gelten die Standardfristen des jeweiligen Tarifs
+          und Datensatzes. Nach den aktuellen Cloudflare-Angaben können die
+          <a href="https://developers.cloudflare.com/logs/logpull/understanding-the-basics/">Logpull-Daten</a>
+          für einen Zeitraum von mindestens 3 und höchstens 7 Tagen abgefragt werden. Adaptive
+          <a href="https://developers.cloudflare.com/changelog/post/2026-10-02-30-days-analytics-on-every-plan/">Analytics-Datensätze</a>,
+          etwa HTTP-, Sicherheits- und DNS-Daten, werden derzeit auf allen Tarifen mindestens 31 Tage aufbewahrt.
+          Anonyme aggregierte Statistiken können länger bestehen bleiben.
+        </p>
+        <p>
+          Eine längere Speicherung personenbezogener Daten kann im Einzelfall zur Aufklärung von Sicherheitsvorfällen,
+          zur Geltendmachung oder Verteidigung von Rechtsansprüchen oder wegen gesetzlicher Pflichten erforderlich sein.
+        </p>
+
+        <h3>4. Cookies und eingebundene Dienste</h3>
+        <p>
+          Die Website selbst setzt keine Cookies. Es werden keine Analyse-, Marketing- oder Tracking-Cookies sowie
+          keine externen Schriftarten, Werbenetzwerke oder Social-Media-Plugins verwendet. Schriften und Bilder
+          werden zusammen mit der Website ausgeliefert.
+        </p>
+        <p>
+          Cloudflare kann technisch notwendige Sicherheitscookies einsetzen. In der zugrunde gelegten
+          Standardkonfiguration sind optionale Produkte wie Bot Fight Mode, Bot Management, Cloudflare Web Analytics,
+          Load Balancing und Waiting Room nicht aktiviert. Wird eine Cloudflare-Sicherheitsabfrage ausgespielt, kann
+          das erforderliche Cookie <code>cf_clearance</code> standardmäßig 30 Minuten gültig sein. Das Cookie
+          <code>__cf_bm</code> wird nur bei aktiviertem Bot Fight Mode oder Bot Management gesetzt und läuft nach
+          30 Minuten Inaktivität ab. Nicht technisch notwendige Cookies werden nicht eingesetzt.
+        </p>
+
+        <h3>5. Kontaktaufnahme per E-Mail</h3>
+        <p>
+          Wenn Sie mich per E-Mail kontaktieren, verarbeite ich Ihre Absenderadresse, den Inhalt Ihrer Nachricht und
+          die dabei mitgeteilten weiteren Daten zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+          DSGVO, soweit die Anfrage auf einen Vertrag gerichtet ist, im Übrigen Art. 6 Abs. 1 lit. f DSGVO mit dem
+          berechtigten Interesse an einer geordneten Kommunikation.
+        </p>
+        <p>
+          Die Angaben werden gelöscht, sobald die Anfrage abgeschlossen ist und keine gesetzlichen Aufbewahrungspflichten
+          oder berechtigten Gründe, insbesondere die Rechtsverteidigung, entgegenstehen. Die Kontaktaufnahme ist
+          freiwillig. Ohne ausreichend Kontaktdaten kann ich jedoch nicht antworten.
+        </p>
+
+        <h3>6. Empfänger und Drittlandübermittlung</h3>
+        <p>
+          Empfänger der Zugriffsdaten sind Cloudflare und deren Subauftragsverarbeiter. Cloudflare verarbeitet
+          Kunden-Logs auf Grundlage des <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Data Processing
+          Addendum</a> in meinem Auftrag. Soweit Cloudflare Daten für eigene Sicherheits- und Netzwerkanalysen
+          verarbeitet, ist Cloudflare selbst Verantwortlicher. Hierfür gilt auch die
+          <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>. Die aktuellen
+          Subauftragsverarbeiter sind in der <a href="https://www.cloudflare.com/gdpr/subprocessors/">Cloudflare-Liste</a>
+          veröffentlicht.
+        </p>
+        <p>
+          Cloudflare ist global tätig. Daten können in den USA und anderen Drittländern verarbeitet werden. Für
+          Übermittlungen in die USA beruft sich Cloudflare auf das EU-U.S. Data Privacy Framework. Für sonstige
+          Drittlandübermittlungen verwendet Cloudflare EU-Standardvertragsklauseln und, soweit erforderlich, zusätzliche
+          Schutzmaßnahmen. Die Garantien können im verlinkten Data Processing Addendum eingesehen und kopiert werden.
+          Eine Weitergabe an weitere Dritte erfolgt nur, soweit dies gesetzlich erforderlich ist oder der
+          Rechtsverfolgung dient.
+        </p>
+
+        <h3>7. Externe Links</h3>
+        <p>
+          Diese Website enthält externe Links, insbesondere zu zumhoechwirt.at. Beim Anklicken können technische
+          Zugriffsdaten, insbesondere IP-Adresse und Referrer, an den jeweiligen Anbieter übermittelt werden. Für die
+          weitere Verarbeitung ist der jeweilige Anbieter verantwortlich; es gelten dessen Datenschutzhinweise.
+        </p>
+
+        <h3>8. Automatisierte Entscheidungen</h3>
+        <p>
+          Eine automatisierte Entscheidungsfindung im Sinne des Art. 22 DSGVO findet nicht statt. Automatische
+          Sicherheitsbewertungen durch Cloudflare dienen der Abwehr missbräuchlicher Zugriffe und haben keine
+          rechtliche oder ähnlich erhebliche Wirkung für Besucher.
+        </p>
+
+        <h3>9. Ihre Rechte</h3>
+        <p>Sie haben im Rahmen der gesetzlichen Voraussetzungen folgende Rechte:</p>
+        <ul>
+          <li>Auskunft über Ihre verarbeiteten personenbezogenen Daten, Art. 15 DSGVO,</li>
+          <li>Berichtigung unrichtiger oder unvollständiger Daten, Art. 16 DSGVO,</li>
+          <li>Löschung Ihrer Daten, Art. 17 DSGVO,</li>
+          <li>Einschränkung der Verarbeitung, Art. 18 DSGVO,</li>
+          <li>Datenübertragbarkeit, Art. 20 DSGVO,</li>
+          <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen, Art. 21 DSGVO.</li>
+        </ul>
+        <p>
+          Soweit eine Verarbeitung auf einer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die
+          Zukunft widerrufen, Art. 7 Abs. 3 DSGVO. Zur Ausübung Ihrer Rechte genügt eine Nachricht an den oben
+          genannten Kontakt.
+        </p>
+
+        <h3>10. Beschwerderecht</h3>
+        <p>
+          Sie haben das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren, Art. 77 DSGVO. Für Österreich
+          ist dies die <a href="https://dsb.gv.at/ueber-die-datenschutzbehoerde/kontakt">Österreichische
+          Datenschutzbehörde</a>, Barichgasse 40-42, 1030 Wien, E-Mail: dsb@dsb.gv.at.
+        </p>
+        <p class="legal-note">Stand: 31. Dezember 2026.</p>
+      </div>
+    </details>
+  </footer>
 </body>
 </html>

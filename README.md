@@ -25,9 +25,11 @@ Documentation:
 - [Cloudflare Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Cloudflare Pages static HTML guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
 
-## Before going live
+## Legal and privacy
 
-Add the Datenschutz content required for the chosen Cloudflare setup. The Impressum is limited to the name and Wohnort for a private, noncommercial small website; no email address, phone number, or street address is published. Recheck the disclosure requirements if the site becomes commercial or editorial. The page intentionally contains no invented weather, restaurant, or event data.
+The footer contains the Impressum/Offenlegung and a Datenschutzerklärung dated 2026-12-31. The privacy notice assumes the default Cloudflare setup without optionally enabled Web Analytics, Bot Fight Mode, Logpush, Load Balancing, Waiting Room, or custom rate-limiting products. Update it before enabling additional services or adding forms, tracking, or external assets.
+
+The Impressum is limited to the name and Wohnort for a private, noncommercial small website. The privacy notice includes christoph@holas.net as the contact required by Art. 13 GDPR; no street address or phone number is published. Recheck the disclosure requirements if the site becomes commercial or editorial. Ensure the Cloudflare Data Processing Addendum is accepted in the Cloudflare account. The page intentionally contains no invented weather, restaurant, or event data.
 
 ## Fonts
 
