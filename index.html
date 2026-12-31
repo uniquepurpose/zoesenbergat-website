@@ -318,13 +318,54 @@
       width: min(1180px, calc(100% - 48px));
       margin: 0 auto;
       padding: 36px 0 44px;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
       color: var(--ink-soft);
       font-size: 0.9rem;
     }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
     .site-footer p { margin: 0; }
+    .impressum {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .impressum summary {
+      width: fit-content;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .impressum summary:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 5px;
+    }
+    .impressum-body {
+      max-width: 760px;
+      padding-top: 18px;
+    }
+    .impressum dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .impressum dt {
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .impressum dd { margin: 0; }
+    .impressum a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .impressum .legal-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+    }
 
     @media (max-width: 800px) {
       .site-header { padding: 24px; }
@@ -350,7 +391,8 @@
         align-items: flex-start;
         gap: 26px;
       }
-      .site-footer { flex-direction: column; gap: 6px; }
+      .footer-row { flex-direction: column; gap: 6px; }
+      .impressum dl { grid-template-columns: 1fr; gap: 16px; }
     }
     @media (max-width: 480px) {
       .hero-inner { padding-bottom: 42px; }
@@ -454,11 +496,33 @@
   </main>
 
   <footer class="site-footer">
-    <p>Zösenberg · 8045 Weinitzen</p>
-    <p>www.zoesenberg.at</p>
-    <p>Mit Blick auf Graz.</p>
+    <div class="footer-row">
+      <p>Zösenberg · 8045 Weinitzen</p>
+      <p>www.zoesenberg.at</p>
+      <p>Mit Blick auf Graz.</p>
+    </div>
+    <details class="impressum" id="impressum">
+      <summary>Impressum und Offenlegung</summary>
+      <div class="impressum-body">
+        <dl>
+          <div>
+            <dt>Medieninhaber und Betreiber</dt>
+            <dd>Christoph Holas</dd>
+          </div>
+          <div>
+            <dt>Adresse</dt>
+            <dd>Zösenberg 40<br>8045 Weinitzen<br>Österreich</dd>
+          </div>
+          <div>
+            <dt>E-Mail</dt>
+            <dd><a href="mailto:christoph@holas.net">christoph@holas.net</a></dd>
+          </div>
+        </dl>
+        <p class="legal-note">Private, nicht kommerzielle Informationsseite für den Zösenberg und die Nachbarschaft.<br>Offenlegung gemäß § 25 Abs. 5 Mediengesetz für eine kleine Website.</p>
+      </div>
+    </details>
   </footer>
 
-  <!-- Vor einer öffentlichen Veröffentlichung noch Impressum und Datenschutz ergänzen. -->
+  <!-- Vor einer öffentlichen Veröffentlichung noch Datenschutz ergänzen. -->
 </body>
 </html>
