@@ -27,7 +27,7 @@ Documentation:
 
 ## Before going live
 
-Add the Datenschutz content required for the chosen Cloudflare setup. The Impressum uses the confirmed details for a private, noncommercial small website; recheck the disclosure requirements if the site becomes commercial or editorial. The page intentionally contains no invented weather, restaurant, or event data.
+Add the Datenschutz content required for the chosen Cloudflare setup. The Impressum is limited to the name and Wohnort for a private, noncommercial small website; no email address, phone number, or street address is published. Recheck the disclosure requirements if the site becomes commercial or editorial. The page intentionally contains no invented weather, restaurant, or event data.
 
 ## Fonts
 
