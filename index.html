@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zösenberg: Willkommen am Berg</title>
-  <meta name="description" content="Die kleine Informationsseite für den Zösenberg in Weinitzen. Bald mit Wetter, News vom Gasthaus Zum Höchwirt und Terminen aus der Nachbarschaft.">
+  <meta name="description" content="Die kleine Informationsseite für den Zösenberg in Weinitzen. Mit Müllkalender 2027, News vom Gasthaus Zum Höchwirt und Terminen aus der Nachbarschaft.">
   <meta name="theme-color" content="#173f35">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://www.zoesenberg.at/">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="de_AT">
   <meta property="og:url" content="https://www.zoesenberg.at/">
   <meta property="og:title" content="Zösenberg: Willkommen am Berg">
-  <meta property="og:description" content="Bald Wetter, News vom Höchwirt und Termine aus der Nachbarschaft. Einfach und übersichtlich.">
+  <meta property="og:description" content="Müllkalender 2027 für Weinitzen, News vom Höchwirt und Termine aus der Nachbarschaft. Einfach und übersichtlich.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173f35'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%23f5f2e9'%3EZ%3C/text%3E%3C/svg%3E">
   <style>
     @font-face {
@@ -284,6 +284,91 @@
       text-underline-offset: 5px;
     }
 
+    .waste-calendar {
+      width: min(1180px, calc(100% - 48px));
+      margin: 24px auto 0;
+      padding: 38px 42px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      scroll-margin-top: 24px;
+    }
+    .waste-calendar-header {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .waste-calendar-header .eyebrow { color: var(--ink-soft); }
+    .waste-calendar h2 {
+      max-width: none;
+      margin: 0;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+    }
+    .waste-calendar-intro {
+      max-width: 520px;
+      margin: 0;
+      color: var(--ink-soft);
+    }
+    .waste-months {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .waste-month {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+    }
+    .waste-month h3 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+    .waste-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .waste-list li {
+      padding: 8px 0;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .waste-list li:first-child { border-top: 0; }
+    .waste-list time { font-weight: 700; white-space: nowrap; }
+    .waste-type { color: var(--ink-soft); }
+    .waste-event-note {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.76rem;
+    }
+    .waste-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    .waste-footer p { margin: 0 0 10px; }
+    .waste-footer .waste-links {
+      margin: 16px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .waste-links a {
+      color: var(--ink);
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+
     .hoechwirt {
       width: min(1180px, calc(100% - 48px));
       margin: 24px auto 0;
@@ -425,6 +510,27 @@
       .card { padding: 24px; border-radius: 20px; }
       .hoechwirt { border-radius: 22px; }
     }
+    @media (max-width: 1000px) {
+      .waste-calendar-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .waste-months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .waste-calendar { padding: 30px 26px; }
+      .waste-months { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .waste-calendar {
+        width: calc(100% - 36px);
+        padding: 24px;
+        border-radius: 22px;
+      }
+      .waste-month { padding: 18px; }
+      .waste-list li { grid-template-columns: 82px minmax(0, 1fr); }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .button { transition: none; }
@@ -464,20 +570,20 @@
         <p class="eyebrow">Für Einheimische und Nachbarn</p>
         <h2 id="intro-title">Das Wichtige.<br>Auf einen Blick.</h2>
       </div>
-      <p class="intro-copy">Bald finden Sie hier das aktuelle Wetter, Neuigkeiten vom Gasthaus Zum Höchwirt und Termine aus der Region. Ohne Schnickschnack.</p>
+      <p class="intro-copy">Hier finden Sie den Müllkalender 2027 für Weinitzen. Neuigkeiten vom Gasthaus Zum Höchwirt und Termine aus der Region folgen. Ohne Schnickschnack.</p>
     </div>
 
     <div class="cards">
       <article class="card">
         <div class="card-top">
           <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2M20 25h7a4 4 0 0 0 .6-7.95A6 6 0 0 0 16 15a5 5 0 0 0 4 10Z"/></svg>
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h20M12 9V5h8v4M9 9l1 19h12l1-19M13 13v10M19 13v10"/></svg>
           </span>
-          <span class="status">Demnächst</span>
+          <span class="status">Weinitzen · 2027</span>
         </div>
-        <h3>Wetter</h3>
-        <p>Sonne, Regen oder Schnee? Die wichtigsten Wetterinfos für den Zösenberg.</p>
-        <span class="card-note">Bald hier</span>
+        <h3>Müllkalender</h3>
+        <p>Alle Termine für Restmüll, Biomüll, Papier, den Gelben Sack und die Sperrmüllannahme.</p>
+        <a href="#muellkalender-2027">Alle Termine 2027 ansehen</a>
       </article>
 
       <article class="card">
@@ -504,6 +610,326 @@
         <span class="card-note">Bald hier</span>
       </article>
     </div>
+
+    <!-- Termine: CITIES Weinitzen und Umweltkalender 2027 der Gemeinde Weinitzen. -->
+    <section class="waste-calendar" id="muellkalender-2027" aria-labelledby="waste-calendar-title">
+      <div class="waste-calendar-header">
+        <div>
+          <p class="eyebrow">Weinitzen</p>
+          <h2 id="waste-calendar-title">Müllkalender 2027</h2>
+        </div>
+        <p class="waste-calendar-intro">Alle Abfuhrtermine aus dem CITIES-Kalender. Bei Feiertagen können Termine abweichen.</p>
+      </div>
+      <div class="waste-months">
+        <section class="waste-month">
+          <h3>Jänner</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-01-07">Do, 07.01.</time>
+              <span class="waste-type">Sperrmüllannahme</span>
+            </li>
+            <li>
+              <time datetime="2027-01-10">So, 10.01.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-01-11">Mo, 11.01.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+            <li>
+              <time datetime="2027-01-20">Mi, 20.01.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-01-21">Do, 21.01.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>Februar</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-02-07">So, 07.02.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-02-17">Mi, 17.02.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-02-22">Mo, 22.02.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>März</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-03-03">Mi, 03.03.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-03-04">Do, 04.03.</time>
+              <span class="waste-type">Sperrmüllannahme<br>Gelber Sack</span>
+            </li>
+            <li>
+              <time datetime="2027-03-07">So, 07.03.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-03-17">Mi, 17.03.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-03-31">Mi, 31.03.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>April</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-04-01">Do, 01.04.</time>
+              <span class="waste-type">Sperrmüllannahme</span>
+            </li>
+            <li>
+              <time datetime="2027-04-04">So, 04.04.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-04-05">Mo, 05.04.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+            <li>
+              <time datetime="2027-04-14">Mi, 14.04.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-04-15">Do, 15.04.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+            <li>
+              <time datetime="2027-04-28">Mi, 28.04.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>Mai</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-05-02">So, 02.05.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-05-06">Do, 06.05.</time>
+              <span class="waste-type">Sperrmüllannahme
+              <span class="waste-event-note">Christi Himmelfahrt, Termin kann abweichen</span></span>
+            </li>
+            <li>
+              <time datetime="2027-05-12">Mi, 12.05.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-05-17">Mo, 17.05.</time>
+              <span class="waste-type">Papier
+              <span class="waste-event-note">Pfingstmontag, Abholtermin kann abweichen</span></span>
+            </li>
+            <li>
+              <time datetime="2027-05-25">Di, 25.05.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-05-28">Fr, 28.05.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+            <li>
+              <time datetime="2027-05-30">So, 30.05.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>Juni</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-06-09">Mi, 09.06.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-06-23">Mi, 23.06.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-06-27">So, 27.06.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-06-28">Mo, 28.06.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>Juli</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-07-01">Do, 01.07.</time>
+              <span class="waste-type">Sperrmüllannahme</span>
+            </li>
+            <li>
+              <time datetime="2027-07-07">Mi, 07.07.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-07-08">Do, 08.07.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+            <li>
+              <time datetime="2027-07-21">Mi, 21.07.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-07-25">So, 25.07.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>August</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-08-04">Mi, 04.08.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-08-09">Mo, 09.08.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+            <li>
+              <time datetime="2027-08-18">Mi, 18.08.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-08-19">Do, 19.08.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+            <li>
+              <time datetime="2027-08-22">So, 22.08.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>September</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-09-01">Mi, 01.09.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-09-02">Do, 02.09.</time>
+              <span class="waste-type">Sperrmüllannahme</span>
+            </li>
+            <li>
+              <time datetime="2027-09-15">Mi, 15.09.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-09-19">So, 19.09.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-09-20">Mo, 20.09.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+            <li>
+              <time datetime="2027-09-29">Mi, 29.09.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-09-30">Do, 30.09.</time>
+              <span class="waste-type">Sperrmüllannahme<br>Gelber Sack</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>Oktober</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-10-13">Mi, 13.10.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-10-17">So, 17.10.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-10-27">Mi, 27.10.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>November</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-11-01">Mo, 01.11.</time>
+              <span class="waste-type">Papier
+              <span class="waste-event-note">Allerheiligen, Abholtermin kann abweichen</span></span>
+            </li>
+            <li>
+              <time datetime="2027-11-04">Do, 04.11.</time>
+              <span class="waste-type">Sperrmüllannahme</span>
+            </li>
+            <li>
+              <time datetime="2027-11-11">Do, 11.11.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+            <li>
+              <time datetime="2027-11-14">So, 14.11.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-11-24">Mi, 24.11.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+          </ul>
+        </section>
+        <section class="waste-month">
+          <h3>Dezember</h3>
+          <ul class="waste-list">
+            <li>
+              <time datetime="2027-12-12">So, 12.12.</time>
+              <span class="waste-type">Restmüll</span>
+            </li>
+            <li>
+              <time datetime="2027-12-13">Mo, 13.12.</time>
+              <span class="waste-type">Papier</span>
+            </li>
+            <li>
+              <time datetime="2027-12-22">Mi, 22.12.</time>
+              <span class="waste-type">Biomüll</span>
+            </li>
+            <li>
+              <time datetime="2027-12-23">Do, 23.12.</time>
+              <span class="waste-type">Gelber Sack</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="waste-footer">
+        <p>Sperrmüllannahme an den Sammeltagen von 10:00 bis 12:30 und von 13:00 bis 17:30 Uhr. Für Landwirte am darauffolgenden Donnerstag von 8 bis 11 Uhr.</p>
+        <p>Restmüll, Altpapier, Leicht-Verpackungen und Biomüll bitte am Vorabend rausstellen. Maßgeblich ist der Umweltkalender der Gemeinde Weinitzen.</p>
+        <p class="waste-links">
+          <a href="https://citiesapps.com/cities/weinitzen/waste-calendars/69c654096067ea856789da37">CITIES-Kalender öffnen</a>
+          <a href="https://www.weinitzen.gv.at/fileadmin/user_upload/Umweltkalender_2027.pdf">Umweltkalender 2027 als PDF</a>
+        </p>
+      </div>
+    </section>
 
     <aside class="hoechwirt" aria-labelledby="hoechwirt-title">
       <div>
@@ -636,7 +1062,7 @@
 
         <h3>7. Externe Links</h3>
         <p>
-          Diese Website enthält externe Links, insbesondere zu zumhoechwirt.at. Beim Anklicken können technische
+          Diese Website enthält externe Links, insbesondere zu zumhoechwirt.at, citiesapps.com und weinitzen.gv.at. Beim Anklicken können technische
           Zugriffsdaten, insbesondere IP-Adresse und Referrer, an den jeweiligen Anbieter übermittelt werden. Für die
           weitere Verarbeitung ist der jeweilige Anbieter verantwortlich; es gelten dessen Datenschutzhinweise.
         </p>
@@ -670,7 +1096,7 @@
           ist dies die <a href="https://dsb.gv.at/ueber-die-datenschutzbehoerde/kontakt">Österreichische
           Datenschutzbehörde</a>, Barichgasse 40-42, 1030 Wien, E-Mail: dsb@dsb.gv.at.
         </p>
-        <p class="legal-note">Stand: 31. Dezember 2026.</p>
+        <p class="legal-note">Stand: 1. Jänner 2027.</p>
       </div>
     </details>
   </footer>
